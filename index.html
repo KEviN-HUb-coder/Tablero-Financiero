@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tablero financiero personal</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="page">
+  <header class="page-header">
+    <h1>Tablero financiero personal</h1>
+    <button id="btn-add" class="btn">
+      <i class="ti ti-plus" aria-hidden="true"></i>Agregar movimiento
+    </button>
+  </header>
+
+  <nav class="tabs">
+    <button id="tab-resumen" class="tabbtn active">Resumen</button>
+    <button id="tab-estado" class="tabbtn">Estado de resultados</button>
+    <button id="tab-movimientos" class="tabbtn">Movimientos</button>
+  </nav>
+
+  <main>
+    <section id="view-resumen">
+      <div id="metric-cards" class="metric-grid"></div>
+
+      <div class="chart-grid">
+        <div class="card">
+          <p class="card-label">Ingresos vs gastos por mes</p>
+          <div class="chart-wrap" style="height:240px;">
+            <canvas id="chart-bar" role="img" aria-label="Gráfico de barras de ingresos y gastos mensuales">Comparación de ingresos y gastos por mes.</canvas>
+          </div>
+        </div>
+        <div class="card">
+          <p class="card-label">Gastos por categoría</p>
+          <div class="chart-wrap" style="height:220px;">
+            <canvas id="chart-pie" role="img" aria-label="Gráfico circular de gastos por categoría">Distribución de gastos por categoría.</canvas>
+          </div>
+          <div id="pie-legend" class="legend"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="card-label">Balance acumulado</p>
+        <div class="chart-wrap" style="height:220px;">
+          <canvas id="chart-line" role="img" aria-label="Gráfico de línea del balance acumulado en el tiempo">Evolución del balance acumulado.</canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-estado" style="display:none;">
+      <div class="estado-toolbar">
+        <select id="estado-month-select"></select>
+      </div>
+      <div id="estado-empty" class="empty-state" style="display:none;">
+        <i class="ti ti-report-money" aria-hidden="true"></i>
+        <p class="empty-title">No hay movimientos en este mes</p>
+        <p class="empty-sub">Elige otro mes o agrega movimientos.</p>
+      </div>
+      <div id="estado-content" class="card estado-card">
+        <table class="estado-table">
+          <tr><td colspan="2" class="estado-section-label">Ingresos</td></tr>
+          <tbody id="estado-ingresos-rows"></tbody>
+          <tr class="estado-total-row">
+            <td>Total ingresos</td>
+            <td id="estado-total-ingresos" class="text-success"></td>
+          </tr>
+          <tr><td colspan="2" style="height:14px;"></td></tr>
+          <tr><td colspan="2" class="estado-section-label">Gastos</td></tr>
+          <tbody id="estado-gastos-rows"></tbody>
+          <tr class="estado-total-row">
+            <td>Total gastos</td>
+            <td id="estado-total-gastos" class="text-danger"></td>
+          </tr>
+          <tr><td colspan="2" style="height:4px;"></td></tr>
+          <tr class="estado-neto-row">
+            <td>Utilidad neta</td>
+            <td id="estado-neto"></td>
+          </tr>
+          <tr>
+            <td class="estado-margen-label">Margen sobre ingresos</td>
+            <td id="estado-margen" class="estado-margen-label"></td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-movimientos" style="display:none;">
+      <div id="empty-state" class="empty-state" style="display:none;">
+        <i class="ti ti-receipt" aria-hidden="true"></i>
+        <p class="empty-title">Aún no tienes movimientos</p>
+        <p class="empty-sub">Agrega tu primer ingreso o gasto para empezar.</p>
+      </div>
+      <div id="mov-list" class="mov-list"></div>
+    </section>
+  </main>
+</div>
+
+<div id="modal-overlay" class="modal-overlay" style="display:none;">
+  <div class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <p class="modal-title">Nuevo movimiento</p>
+        <button id="btn-close" class="icon-btn" aria-label="Cerrar">
+          <i class="ti ti-x" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="type-toggle">
+        <button id="type-ingreso" class="typebtn active" data-type="ingreso">Ingreso</button>
+        <button id="type-gasto" class="typebtn" data-type="gasto">Gasto</button>
+      </div>
+
+      <label class="field-label" for="input-desc">Descripción</label>
+      <input id="input-desc" type="text" placeholder="Ej: Salario, supermercado" />
+
+      <label class="field-label" for="input-amount">Monto</label>
+      <input id="input-amount" type="number" min="0" step="1" placeholder="0" />
+
+      <label class="field-label" for="input-category">Categoría</label>
+      <select id="input-category"></select>
+
+      <label class="field-label" for="input-date">Fecha</label>
+      <input id="input-date" type="date" />
+
+      <p id="form-error" class="form-error" style="display:none;"></p>
+
+      <div class="modal-actions">
+        <button id="btn-cancel" class="btn">Cancelar</button>
+        <button id="btn-save" class="btn btn-primary">Guardar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
